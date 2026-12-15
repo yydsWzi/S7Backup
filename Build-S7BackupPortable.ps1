@@ -1,7 +1,8 @@
 [CmdletBinding()]
 param(
     [string]$BuildDirectory = (Join-Path $PSScriptRoot 'artifacts/build/S7Backup-3.0.0.0-zh-CN'),
-    [string]$ReleaseDirectory = (Join-Path $PSScriptRoot 'artifacts/releases')
+    [string]$ReleaseDirectory = (Join-Path $PSScriptRoot 'artifacts/releases'),
+    [string]$BootstrapAssetsDirectory
 )
 
 $ErrorActionPreference = 'Stop'
@@ -10,18 +11,11 @@ if (-not $IsWindows) {
     throw '请在 Windows 上使用 PowerShell 7 运行便携版构建。'
 }
 
-$frameworkDirectory = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319'
-$compiler = Join-Path $frameworkDirectory 'csc.exe'
-$compressionLibrary = Join-Path $frameworkDirectory 'System.IO.Compression.dll'
-if (-not (Test-Path -LiteralPath $compiler -PathType Leaf) -or
-    -not (Test-Path -LiteralPath $compressionLibrary -PathType Leaf)) {
-    throw '缺少 Windows .NET Framework 编译器或压缩库。'
-}
-
 $productName = 'S7Backup-3.0.0.0-zh-CN'
-$portableName = "$productName-Portable.exe"
-$portableSource = Join-Path $PSScriptRoot 'portable\PortableLauncher.cs'
-$buildPath = (Get-Item -LiteralPath $BuildDirectory).FullName
+$portableName = if ($BootstrapAssetsDirectory) { "$productName-WebPortable.exe" } else { "$productName-Portable.exe" }
+$buildLauncher = Join-Path $PSScriptRoot 'launcher\Build-Launcher.ps1'
+$sourceDirectory = if ($BootstrapAssetsDirectory) { $BootstrapAssetsDirectory } else { $BuildDirectory }
+$buildPath = (Get-Item -LiteralPath $sourceDirectory).FullName
 $releasePath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($ReleaseDirectory)
 $buildPrefix = $buildPath.TrimEnd('\','/') + '\'
 $releasePrefix = $releasePath.TrimEnd('\','/') + '\'
@@ -52,15 +46,30 @@ try {
         throw "便携版发布目录正被另一个进程使用。$($_.Exception.Message)"
     }
 
-    $archive = & (Join-Path $PSScriptRoot 'Publish-S7Backup.ps1') -BuildDirectory $buildPath -ReleaseDirectory $staging
-    $compilerArguments = @(
-        '/nologo', '/target:winexe', '/optimize+', '/platform:anycpu',
-        '/reference:System.Windows.Forms.dll', "/reference:$compressionLibrary",
-        "/resource:$($archive.Archive),AppPayload.zip", "/out:$stagedExe", $portableSource
-    )
-    & $compiler @compilerArguments
-    if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $stagedExe -PathType Leaf)) {
-        throw "便携版启动器编译失败，退出码 $LASTEXITCODE。"
+    if ($BootstrapAssetsDirectory) {
+        $assets = @(
+            'Prepare-OfficialPayload.ps1', 'Patch.exe', 'Mono.Cecil.dll', 'Mono.Cecil.Rocks.dll',
+            'S7BackupLocalization.dll', 'S7 Backup.resources.dll', 'MLogics.Forms.resources.dll',
+            'runtime-translations.tsv', 'runtime-scoped.tsv', 'S7Backup Launcher.exe', '7z.exe',
+            '7z.dll', '7zip-License.txt', '7zip-Copying.txt', 'Mono.Cecil-LICENSE.txt', 'THIRD_PARTY.md', '使用说明.md'
+        )
+        $bootstrapZip = Join-Path $staging 'BootstrapAssets.zip'
+        $zip = [IO.Compression.ZipFile]::Open($bootstrapZip, 'Create')
+        try {
+            foreach ($name in $assets) {
+                $asset = Get-Item -LiteralPath (Join-Path $buildPath $name) -Force
+                if ($asset -isnot [IO.FileInfo] -or $asset.Length -eq 0 -or
+                    ($asset.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                    throw "便携启动包的构建文件无效 $name"
+                }
+                [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $asset.FullName, "$productName/$name")
+            }
+        }
+        finally { $zip.Dispose() }
+        & $buildLauncher -OutputPath $stagedExe -PortableArchive $bootstrapZip -WebPortable
+    } else {
+        $archive = & (Join-Path $PSScriptRoot 'Publish-S7Backup.ps1') -BuildDirectory $buildPath -ReleaseDirectory $staging
+        & $buildLauncher -OutputPath $stagedExe -PortableArchive $archive.Archive
     }
 
     $hash = (Get-FileHash -LiteralPath $stagedExe -Algorithm SHA256).Hash.ToLowerInvariant()

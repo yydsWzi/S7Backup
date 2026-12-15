@@ -13,6 +13,7 @@ $ErrorActionPreference = 'Stop'
 $productName = 'S7Backup-3.0.0.0-zh-CN'
 $zipName = "$productName.zip"
 $requiredFiles = @(
+    'S7Backup Launcher.exe'
     'S7 Backup.exe'
     'S7BackupCmd.exe'
     'S7Backup1500.exe'

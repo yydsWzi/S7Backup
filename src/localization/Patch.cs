@@ -116,7 +116,7 @@ internal static class Patch
 
             HashSet<string> literals;
             allLiterals.TryGetValue(file, out literals);
-            var scopedByMethod = scopedTranslations.ToLookup(translation => (translation.Type, translation.Method));
+            var scopedByMethod = scopedTranslations.ToLookup(translation => Tuple.Create(translation.Type, translation.Method));
             int translations = 0, changes = 0;
             foreach (var method in Types(module.Types).SelectMany(t => t.Methods).Where(m => m.HasBody))
             {
@@ -124,7 +124,7 @@ internal static class Patch
                 var name = method.Name;
                 var il = method.Body.GetILProcessor();
                 var instructions = method.Body.Instructions.ToArray();
-                var scoped = scopedByMethod[(type, name)].ToLookup(item => item.Original);
+                var scoped = scopedByMethod[Tuple.Create(type, name)].ToLookup(item => item.Original);
                 var occurrences = new Dictionary<string, int>(StringComparer.Ordinal);
                 bool changed = false;
                 void Mark() { changed = true; }

@@ -1,6 +1,7 @@
 [CmdletBinding()]
 param(
     [string]$InstallerPath = (Join-Path $PSScriptRoot 'vendor\MLogics\S7 Backup Setup 3.0.0.0.exe'),
+    [string]$RuntimeInstallerPath,
     [switch]$Offline,
     [switch]$SkipTests
 )
@@ -9,6 +10,8 @@ $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $false
 $installerHash = '216F5F31B8CCF94F9072D2886CCDCEA7EA53F0D43913ED89F0AEF502DBEE5AEB'
 $outputName = 'S7Backup-3.0.0.0-zh-CN'
+$runtimeInstallerName = 'windowsdesktop-runtime-6.0.36-win-x64.exe'
+$runtimeInstallerHash = '0D20DEBB26FC8B2BC84F25FBD9D4596A6364AF8517EBF012E8B871127B798941'
 
 function Assert-S7BackupHash {
     param([string]$Path, [string]$ExpectedHash)
@@ -104,6 +107,18 @@ if (-not (Test-Path -LiteralPath $legacyCompiler -PathType Leaf)) {
 $installer = Get-Item -LiteralPath $InstallerPath
 if ($installer.PSIsContainer) { throw '请输入原版安装包的文件路径。' }
 Assert-S7BackupHash $installer.FullName $installerHash
+$runtimeInstaller = $null
+if (-not $PSBoundParameters.ContainsKey('RuntimeInstallerPath')) {
+    $defaultRuntimeInstaller = Join-Path $PSScriptRoot $runtimeInstallerName
+    if (Test-Path -LiteralPath $defaultRuntimeInstaller -PathType Leaf) {
+        $RuntimeInstallerPath = $defaultRuntimeInstaller
+    }
+}
+if ($RuntimeInstallerPath) {
+    $runtimeInstaller = Get-Item -LiteralPath $RuntimeInstallerPath
+    if ($runtimeInstaller -isnot [IO.FileInfo]) { throw '请选择 .NET Windows Desktop Runtime 安装文件。' }
+    Assert-S7BackupHash $runtimeInstaller.FullName $runtimeInstallerHash
+}
 
 $cacheDirectory = Join-Path $PSScriptRoot '.cache'
 $downloadsDirectory = Join-Path $cacheDirectory 'downloads'
@@ -189,6 +204,13 @@ try {
     finally {
         [Environment]::SetEnvironmentVariable('TEMP', $savedTemp, 'Process')
         [Environment]::SetEnvironmentVariable('TMP', $savedTmp, 'Process')
+    }
+
+    & (Join-Path $PSScriptRoot 'launcher\Build-Launcher.ps1') -OutputPath (Join-Path $stagingDirectory 'S7Backup Launcher.exe')
+    if ($runtimeInstaller) {
+        $dependenciesDirectory = Join-Path $stagingDirectory 'Dependencies'
+        [void][IO.Directory]::CreateDirectory($dependenciesDirectory)
+        Copy-Item -LiteralPath $runtimeInstaller.FullName -Destination (Join-Path $dependenciesDirectory $runtimeInstallerName)
     }
 
     $stagingDocs = Join-Path $stagingDirectory 'Documentation'

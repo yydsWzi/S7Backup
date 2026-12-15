@@ -1,73 +1,33 @@
 using System;
-using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
 using System.Reflection;
 using System.Security.Cryptography;
-using System.Text;
 using System.Threading;
-using System.Windows.Forms;
 
-[assembly: AssemblyTitle("S7 Backup 简体中文版便携启动器")]
-[assembly: AssemblyDescription("S7Backup 中文维护项目的便携启动器")]
-[assembly: AssemblyProduct("S7 Backup 简体中文版")]
-[assembly: AssemblyFileVersion("3.0.0.0")]
-[assembly: AssemblyVersion("3.0.0.0")]
-
-internal static class PortableLauncher
+internal static partial class PortablePayload
 {
     private const string PayloadPrefix = "S7Backup-3.0.0.0-zh-CN/";
     private const string CacheFolderName = "S7Backup-ZhCN-Portable";
-    private const string ClassicExecutable = "S7 Backup.exe";
-    private const string S71500Executable = "S7Backup1500.exe";
 
-    [STAThread]
-    private static int Main(string[] args)
+    internal static string GetApplicationDirectory()
     {
-        var extractOnly = args.Length == 1 && args[0] == "--extract-only";
-        var launchS71500 = args.Length == 1 && args[0] == "--s71500";
-        try
+        using (var payload = Assembly.GetExecutingAssembly().GetManifestResourceStream("AppPayload.zip"))
         {
-            if (args.Length != 0 && !extractOnly && !launchS71500)
-                throw new ArgumentException("支持的参数为 --s71500 和 --extract-only。");
+            if (payload == null)
+                throw new InvalidDataException("程序中没有可解包的应用文件。");
 
-            using (var payload = Assembly.GetExecutingAssembly().GetManifestResourceStream("AppPayload.zip"))
-            {
-                if (payload == null)
-                    throw new InvalidDataException("程序中没有可解包的应用文件。");
+            string fingerprint;
+            using (var sha256 = SHA256.Create())
+                fingerprint = BitConverter.ToString(sha256.ComputeHash(payload)).Replace("-", "").ToLowerInvariant();
+            payload.Position = 0;
 
-                string fingerprint;
-                using (var sha256 = SHA256.Create())
-                    fingerprint = BitConverter.ToString(sha256.ComputeHash(payload)).Replace("-", "").ToLowerInvariant();
-                payload.Position = 0;
-
-                using (var archive = new ZipArchive(payload, ZipArchiveMode.Read, true))
-                {
-                    var applicationDirectory = PrepareCache(archive, fingerprint);
-                    if (!extractOnly)
-                    {
-                        var executable = launchS71500 ? S71500Executable : ClassicExecutable;
-                        using (Process.Start(new ProcessStartInfo
-                        {
-                            FileName = Path.Combine(applicationDirectory, executable),
-                            WorkingDirectory = applicationDirectory,
-                            UseShellExecute = false
-                        }))
-                        {
-                        }
-                    }
-                }
-            }
-            return 0;
-        }
-        catch (Exception failure)
-        {
-            if (extractOnly)
-                Console.Error.WriteLine(failure.Message);
-            else
-                MessageBox.Show(failure.Message, "S7 Backup 便携版启动失败",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
-            return 1;
+            using (var archive = new ZipArchive(payload, ZipArchiveMode.Read, true))
+#if WEBPORTABLE
+                return PrepareBootstrapCache(archive, fingerprint);
+#else
+                return PrepareCache(archive, fingerprint);
+#endif
         }
     }
 
@@ -127,10 +87,13 @@ internal static class PortableLauncher
         }
     }
 
-    private static void ExtractArchive(ZipArchive archive, string destination)
+    private static void ExtractArchive(ZipArchive archive, string destination, bool containsApplication = true)
     {
-        GetRequiredEntry(archive, ClassicExecutable);
-        GetRequiredEntry(archive, S71500Executable);
+        if (containsApplication)
+        {
+            GetRequiredEntry(archive, Launcher.ClassicExecutable);
+            GetRequiredEntry(archive, Launcher.S71500Executable);
+        }
         foreach (var entry in archive.Entries)
         {
             var targetPath = GetEntryPath(destination, entry);

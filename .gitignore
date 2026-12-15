@@ -1,5 +1,6 @@
 /.cache/
 /artifacts/
+/windowsdesktop-runtime-6.0.36-win-x64.exe
 /vendor/**
 !/vendor/MLogics/
 !/vendor/MLogics/README.md

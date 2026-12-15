@@ -1,0 +1,9 @@
+# Assembly | Full type name | Method name | English | Simplified Chinese | 0-based occurrence
+# Each row below is tab separated. Lack of an occurrence index means all repeats in the selected method.
+S7 Backup.exe	S7_Backup.DBViewDialog	.ctor	Type	类型	1
+S7 Backup.exe	S7_Backup.DBViewDialog	.ctor	Current	实际值	1
+S7 Backup.exe	S7_Backup.DBViewDialog	.ctor	Initial	初始值	1
+S7 Backup.exe	S7_Backup.DBViewDialog	.ctor	Address	地址	1
+S7 Backup.exe	S7_Backup.ReachablePLCSettingsDialog	InitializeComponent	Type	类型
+S7 Backup.exe	S7_Backup.ReachablePLCSettingsDialog	InitializeComponent	Name	名称
+S7Backup1500.dll	S7Backup1500.Main	InitializeComponent	Password	密码

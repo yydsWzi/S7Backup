@@ -1,0 +1,543 @@
+# Assembly scope in brackets. Each row is an exact IL literal and its translation.
+# English with line breaks and backslashes can use a JSON string in the first column.
+[S7 Backup.exe]
+" min  "	" 分 "
+" sec"	" 秒"
+/Sec	/秒
+AdressesToCheck can not be NULL	待检查地址列表不能为空。
+AdressesToCheck can not be empty	待检查地址列表至少应包含一个地址。
+An Scan is still running	扫描仍在进行。
+An error ocurred while an new PLC was found: {0}	发现新的 PLC 时发生错误：{0}
+Adress	地址
+Can only start when not running	请在当前操作结束后启动。
+Check Timeout (ms)	检查超时（毫秒）
+Compressing Memory of PLC	正在压缩 PLC 存储器
+Found an available interface that accepted the connection but apparently was not an CPU. The adress was {0} and the Slot was {1}	地址为 {0}、插槽为 {1} 的接口已接受连接，但未识别到 CPU。
+Description	说明
+Hardware	硬件组态
+Invalid command line; {0}	无效的命令行参数：{0}
+Memory of PLC Compressed	已压缩 PLC 存储器
+Markers	M 区
+Network interfaces to Search	要搜索的网络接口
+Only ISO_over_TCP connections are available at the moment	目前仅支持 ISO over TCP 连接。
+PLC Controll	PLC 控制
+PLC Online	PLC 在线
+PLC started	已启动 PLC
+PLC stopped	已停止 PLC
+S7 Backup|*.s7bak	S7 Backup 备份文件|*.s7bak
+Starting PLC	正在启动 PLC
+Status	状态
+Stopping PLC	正在停止 PLC
+System Blocks	系统块
+
+[MLogics.S7Backup.dll]
+"' Offline: '"	'，离线：'
+Backup Aborted	操作已中止
+Connecting to PLC	正在连接 PLC
+Connecting to PLC with parameters {0}	正在连接 PLC，连接参数为 {0}
+Deserializing of file '{0}' failed	无法解析文件“{0}”。
+Disconnecting PLC	正在断开 PLC 连接
+Disconnecting PLC after error	正在断开 PLC 连接，操作过程中发生了错误
+Downloading block {0}	正在下载块 {0} 到 PLC
+Exporting block {0}	正在导出块 {0}
+Failed to Repair file	无法修复文件。
+Failed to parse Header for Block: {0}. the error was: {1}	无法解析块 {0} 的块头。错误信息：{1}
+"Failed to upload Block "	"无法从 PLC 上传块 "
+Failed to upload block '{0}' of length {1} with error: {2}	无法从 PLC 上传块 {0}，长度为 {1}。错误信息：{2}
+File Upgraded	文件已升级。
+File Upgraded to version 4.0.0.0	文件已升级到 4.0.0.0 版格式。
+File version was newer than expected File version was {0}, expected version was {1}	文件格式为 {0} 版，高于预期的 {1} 版。
+Getting Online Block list	正在读取在线块列表
+Loading file '{0}'	正在加载文件“{0}”
+"Online and Offline Length Mismatch. Online: '"	"在线和离线数据长度不一致。在线：'"
+Settings Invalid	设置无效。
+Start downloading	开始下载到 PLC
+Start uploading	开始从 PLC 上传
+Started download again while processor was already running	当前任务仍在运行，无法再次启动下载。
+Started upload again while processor was already running	当前任务仍在运行，无法再次启动上传。
+Task-list is still Running. Cannot Restart if it is already started	任务仍在运行，无法重新启动。
+The DataBlock handling was restructured and now only code Blocks exist	数据块的处理方式已更新，旧格式中仅保留了程序块。
+The System Data block Data upload failed for DB{0}. No data received for unknown reasons. The data block size was {1}	无法上传系统数据块 DB{0} 的数据。未收到数据，原因未知。数据块大小为 {1} 字节。
+The block '{0}' could not be uploaded on the first try. Retrying once	首次上传块 {0} 失败，正在重试一次。
+Uploading block {0}	正在从 PLC 上传块 {0}
+system data block {0} was found with data size 0. this data block has no actual data in the controller to be uploaded	系统数据块 {0} 的数据大小为 0，PLC 中没有可上传的实际值。
+the error was {0}	错误信息：{0}
+there is no file reapair logic implemented at this point	当前版本尚未提供文件修复功能。
+try to Repair file	正在尝试修复文件
+try to Upgrade file from file version {0} to {1}	正在尝试把文件格式从 {0} 版升级到 {1} 版
+
+[MLogics.S7Backup1500.dll]
+Block {0} did not have any structure information, so it will be ignored	块 {0} 缺少结构信息，已跳过。
+Browsing available blocks in PLC {0}	正在读取 PLC {0} 中可用的块列表
+Checking Access to the PLC	正在检查是否可以访问 PLC
+Checking if the PLC admits Http connections on Tcp-Port 80	正在检查 PLC 是否接受 TCP 端口 80 上的 HTTP 连接
+Checking if the PLC admits TLS connections on Tcp-Port 443	正在检查 PLC 是否接受 TCP 端口 443 上的 TLS 连接
+Checking if the PLC admits connection on Simatic Tcp-Port 102	正在检查 PLC 是否接受 SIMATIC TCP 端口 102 上的连接
+Connecting to PLC {0}	正在连接 PLC {0}
+Deserializing block file {0}	正在解析块文件 {0}
+Deserializing of file '{0}' failed	无法解析文件“{0}”。
+Downloading values of Block {0}	正在向 PLC 写入块 {0} 的数据
+Error while downloading block {0} {1}: {2}	下载块 {0} {1} 时发生错误：{2}
+Error while uploading block {0} {1}: {2}	上传块 {0} {1} 时发生错误：{2}
+Extracting Index file	正在提取索引文件
+File Upgraded	文件已升级。
+File version was newer than expected File version was {0}, expected version was {1}	文件格式为 {0} 版，高于预期的 {1} 版。
+Found {0} blocks in PLC {1}	在 PLC {1} 中找到 {0} 个块。
+Loading file '{0}'	正在加载文件“{0}”
+Operation was canceled by the user	用户已取消操作。
+PLC admits connections on Simatic Tcp-Port 102	PLC 接受 SIMATIC TCP 端口 102 上的连接。
+Reading Array Element {1} of Block {0}	正在读取块 {0} 中的数组元素 {1}
+Reading Array {1} with {2} entries of Block {0}	正在读取块 {0} 中的数组 {1}，共 {2} 个元素
+Reading Block structure of {0}	正在读取块 {0} 的结构
+Reading Values of {0}	正在读取 {0} 的实际值
+Reading variable {1} of Block {0}	正在读取块 {0} 的变量 {1}
+Sending Array Element {1} of Block {0}	正在写入块 {0} 中的数组元素 {1}
+Sending Array {1} with {2} entries of Block {0}	正在写入块 {0} 中的数组 {1}，共 {2} 个元素
+Sending variable {1} of Block {0}	正在写入块 {0} 的变量 {1}
+Sending {1} children of Block {0}	正在写入块 {0} 的 {1} 个子项
+Serializing Index file	正在生成索引文件
+Serializing block file {0}	正在生成块文件 {0}
+Successfully connected to PLC {0}	已连接至 PLC {0}。
+The Block DB{0}.{1} did not have data to be serialized to the backup file	数据块 DB{0}.{1} 没有可保存到备份文件的数据。
+The PLC {0} could not be reached. it did not respond to S7 Communication requests. Error was {1}	无法访问 PLC {0}。它未响应 S7 通信请求。错误信息：{1}
+The PLC {0} does not have TLS enabled, or the Webserver is turned off	PLC {0} 未启用 TLS 或 Web 服务器未启动。
+The PLC {0} does not have an Web Server. Please check if it is enabled in your Hardware configuration	无法连接 PLC {0} 的 Web 服务器。请在硬件组态中检查该功能是否已启用。
+The backup file did not have an Index entry and seems to be damadged	备份文件中未找到索引，文件可能已损坏。
+The file is not an valid S7 Backup format	文件格式无效，无法用 S7 Backup 打开。
+There was no data for block DB{0}.{1}. The backup file seems to be damadged	备份文件中未找到数据块 DB{0}.{1} 的数据。文件可能已损坏。
+Uploading Block {0}	正在从 PLC 上传块 {0}
+Web server found on PLC {0}	已检测到 PLC {0} 的 Web 服务器。
+the PLC admits Http connections on Tcp-Port 80	PLC 接受 TCP 端口 80 上的 HTTP 连接。
+the PLC admits TLS connections on Tcp-Port 443	PLC 接受 TCP 端口 443 上的 TLS 连接。
+try to Upgrade file from file version {0} to {1}	正在尝试把文件格式从 {0} 版升级到 {1} 版
+
+[S7Backup1500.dll,S7Backup1500Cmd.dll]
+Set logging level to 'Debug' and show more detailed console messages	将日志级别设为 Debug，在控制台显示更详细的信息。
+Show command line parameter help	显示命令行参数帮助。
+Specifies the Destination file that will be created when uploading blocks from the controller. should have the 'S7bak1500' file extension. If it already exists, it will be overwritten	指定从 PLC 上传块时要生成的备份文件，扩展名应为 S7bak1500。如果文件已存在，将覆盖原文件。
+The IP address of the PLC that you want to upload or download from/to	要上传或下载的目标 PLC 的 IP 地址。
+The Password of the User of the PLC that you want to upload or download from/to	用于连接目标 PLC 的用户密码。
+The User Name of the PLC that you want to use to upload or download from/to	用于连接目标 PLC 的用户名。
+
+[S7Backup1500.dll]
+<< All	<< 全部
+All >>	全部 >>
+Backup	备份
+Block Date	块时间
+Block Name	块名称
+Block Number	块编号
+Block number	块编号
+Connection Settings	连接设置
+Current Block	当前块
+File	文件
+Info	信息
+Open Backup File	打开备份文件
+Plc Address	PLC 地址
+Progress	进度
+Refresh	刷新
+S7 Backup files|*.S7Back1500	S7 Backup 1500 备份文件|*.S7Back1500
+Save Backup File	保存备份文件
+Saving Backup file	正在保存备份文件
+Saving Backup file to disk. This may take a moment	正在将备份文件保存到磁盘，请稍候。
+Settings	设置
+Time Elapsed	已用时间
+Total Variables	变量总数
+User Name	用户名
+Variables per sec	变量数/秒
+
+[S7Backup1500Cmd.dll]
+Allows you to define an list of Data block names to upload or download from/to the controller. if the value is 'all', it operates on all blocks. The list must be 'coma' separated and each name must be quoted with single or double quotes. for example: 'Bx Act D', 'Setpoint Data HMI', 'Internal Data block'	指定要上传或下载的数据块名称。值为 all 时操作全部块。请用逗号分隔名称，并用单引号或双引号括住每个名称，例如 'Bx Act D', 'Setpoint Data HMI', 'Internal Data block'。
+Allows you to define an list of Data block numbers to upload or download from/to the controller. if the value is 'all', it operates on all blocks. The list must be 'coma' separated and can contain ranges. for example: 1,2,3,4-10,100,110-120	指定要上传或下载的数据块编号。值为 all 时操作全部块。请用逗号分隔编号，允许使用范围，例如 1,2,3,4-10,100,110-120。
+Allows you to introduce an arbitrary PLC Name that gets saved in your backup file when uploading blocks from the controller	指定备份文件中的 PLC 名称。
+Allows you to introduce an arbitrary comment that gets saved in your backup file when uploading blocks from the controller	指定要写入备份文件的注释。
+Apply an default filter on block names according to the BatchXpert Process control system. This filters out all the non essential data blocks, so these do not get uploaded or downloaded. Only Control module data blocks and unit parameters will get uploaded or downloaded.	按 BatchXpert 过程控制系统的默认规则筛选数据块。操作仅包含控制模块数据块及单元参数。
+Could not connect to the Web server on PLC {0}	无法连接 PLC {0} 的 Web 服务器。
+"Example to Download all Blocks:\r\n"	"将所有块下载到 PLC 的示例\r\n"
+"Example to Download specific Blocks by block name AND by number. All blocks specified in 'Blocks' AND in 'BlockNames' will be uploaded:\r\n"	"按编号和名称选择要下载的块，将使用 Blocks 和 BlockNames 指定的块。\r\n"
+"Example to Download specific Blocks by block name:\r\n"	"按名称选择要下载的块\r\n"
+"Example to Download specific Blocks by block number:\r\n"	"按编号选择要下载的块\r\n"
+"Example to Upload all Blocks:\r\n"	"从 PLC 上传所有块的示例\r\n"
+"Example to Upload specific Blocks by block name AND by number. All blocks specified in 'Blocks' AND in 'BlockNames' will be uploaded:\r\n"	"按编号和名称选择要上传的块，将使用 Blocks 和 BlockNames 指定的块。\r\n"
+"Example to Upload specific Blocks by block name:\r\n"	"按名称选择要上传的块\r\n"
+"Example to Upload specific Blocks by block number:\r\n"	"按编号选择要上传的块\r\n"
+"Examples to Download blocks to the PLC from the specified backup 'SrcFile'\r\n"	"从 SrcFile 指定的备份文件下载数据块到 PLC 的示例\r\n"
+"Examples to Upload blocks from the PLC to the specified backup 'DestFile'\r\n"	"从 PLC 上传数据块到 DestFile 指定的备份文件的示例\r\n"
+"IMPORTANT: this utility requires that the 'WebServer' is activated in your PLC. It will not work if this web server is currently not activated. "	"此工具需要在 PLC 中启用 Web 服务器。 "
+Press any Key to terminate	按任意键退出。
+Saving Backup file to: {0}	正在保存备份文件到 {0}
+Specifies that the blocks defined in the 'Blocks' or 'BlockNames' arguments will be downloaded from the backup file specified in 'SrcFile' to the controller	把 Blocks 或 BlockNames 指定的块从 SrcFile 指定的备份文件下载到 PLC。
+Specifies that the blocks defined in the 'Blocks' or 'BlockNames' arguments will be uploaded from the controller and an backup file specified in 'DestFile' will be created	从 PLC 上传 Blocks 或 BlockNames 指定的块，并生成 DestFile 指定的备份文件。
+Specifies the Source file that will be opened when downloading blocks to the controller. should have the 'S7bak1500' file extension	指定下载块时要打开的备份文件，扩展名应为 S7bak1500。
+Starting to download {0} blocks to {1}	开始向 {1} 下载 {0} 个块
+"The Web server must be activated in the Hardware configuration of your PLC and requires an hardware download from TIA-Portal and an subsequent restart of the PLC.\r\n"	"请通过 PLC 硬件组态启用 Web 服务器。更改需要从 TIA Portal 下载硬件组态，并按现场流程重启 PLC。\r\n"
+"The uploaded block values are saved in an Backup file and can then later be downloaded again.\r\n"	"上传的块值保存在备份文件中，可在需要时下载到 PLC。\r\n"
+"The user that you use to connect to the PLC, must have the appropriate privileges in the controller to read block values. you can adjust these permissions also in the Hardware configuration using TIA-Portal.\r\n"	"连接用户必须具有在 PLC 上读取块值的权限。可在 TIA Portal 的硬件组态中配置权限。\r\n"
+"This utility allows you to upload the content of data blocks from Simatic S7-1500 and S7-1200 series controllers. "	"此工具可上传 SIMATIC S7-1500 和 S7-1200 系列 PLC 的数据块内容。 "
+"To connect to the PLC you need the PLC Address, meaning the IP address, the User name and Password for the user to connect to. "	"连接需要 PLC 的 IP 地址、用户名和密码。 "
+You must either specify an list of data block numbers with the 'Blocks' argument, or an list of Block names with the 'BlockNames' argument	请用 Blocks 参数指定数据块编号，或用 BlockNames 参数指定数据块名称。
+you must either select '-Upload' or '-Download'	请选择 -Upload（上传）或 -Download（下载）。
+
+[S7BackupCmd.exe]
+-All code blocks (FC, FB, OB)	- 所有程序块（FC、FB、OB）
+-Datablocks code data	- 数据块的定义数据
+-Datablocks current data	- 数据块的实际值
+-Flag memory (Merker M)	- 位存储区（M 区）
+-Hardware configuration	- 硬件组态
+-S7 MPI Adapter for MPI or ProFibus	- 通过 S7 MPI 适配器连接 MPI 或 PROFIBUS
+-S7 TCP (Ethernet RJ45)	- S7 TCP（RJ45 以太网）
+-Siemens S7-300 series	- 西门子 S7-300 系列
+-Siemens S7-400 series	- 西门子 S7-400 系列
+-Vipa SLIO series	- VIPA SLIO 系列
+-Vipa Speed7-200 series	- VIPA Speed7-200 系列
+-Vipa Speed7-300 series	- VIPA Speed7-300 系列
+1. Connect via TCP Connection	1. 通过 TCP 连接
+2. Connect via MPI/Profibus Connection	2. 通过 MPI 或 PROFIBUS 连接
+3. Use an configuration file	3. 使用配置文件
+ALL string parameters should be enclosed in Double quotation marks	请用双引号括住所有字符串参数。
+All selected blocks where uploaded successfully	已成功从 PLC 上传所选块。
+Blocks={Comma separated list of Blocks to upload from the controller}	Blocks={要从 PLC 上传的块列表，用逗号分隔}
+Comment={Comment of the Backup file}	Comment={备份文件的注释}
+ConfigFile={Filename}, Config={Filename}, Conf={Filename}, SourceFile={Filename}	ConfigFile={文件名}, Config={文件名}, Conf={文件名}, SourceFile={文件名}
+Defines the Slot in the Rack where the CPU is installed. the default is 2. This depends on the Hardware configuration of you CPU	指定 CPU 所在机架的插槽号。默认值为 2，请以 CPU 的硬件组态为准。
+Defines the rack where the CPU is installed. the default is 0. this is only needed in Multi Rack configurations or H CPU configuration	指定 CPU 所在的机架号。默认值为 0，多机架或 H 型 CPU 组态时按实际值填写。
+DestFile={Backup file to be created}, Dest={Backup file to be created}	DestFile={要创建的备份文件}, Dest={要创建的备份文件}
+Downloading is currently not supported from commandline. Please use the S7 Backup GUI	当前命令行不支持下载到 PLC，请使用 S7 Backup 图形界面。
+Example usage for uploading all blocks via TCP	通过 TCP 上传所有块的示例
+Failed Processing of requested blocks	处理所选块失败。
+Failed	失败
+"File saved at: "	"文件已保存至 "
+For the connection configuration one must choose one Of three options	请从下列三种方式中选一种连接 PLC。
+Information	说明
+Instruct the tool that the selected blocks should be downloaded from the PLC to the Backup file	选择下载操作。此命令行版本暂不支持下载到 PLC。
+Instruct the tool that the selected blocks should be uploaded from the PLC to the Backup file	从 PLC 上传所选块到备份文件。
+Mandatory	必填
+Mandatory, Mutually exclusive wit 'MPI' and 'ConfigFile'	必填。与 MPI、ConfigFile 互斥。
+Mandatory, Mutually exclusive wit 'TCP' and 'ConfigFile'	必填。与 TCP、ConfigFile 互斥。
+Mandatory, Mutually exclusive wit 'TCP' and 'MPI'	必填。与 TCP、MPI 互斥。
+Mandatory, Mutually exclusive with 'Download'	必填。与 Download 互斥。
+Mandatory, Mutually exclusive with 'Upload'	必填。与 Upload 互斥。
+Mpi={Mpi-Address of CPU}, MPI={Mpi-Address of CPU}, mpi={Mpi-Address of CPU}	Mpi={CPU 的 MPI 地址}, MPI={CPU 的 MPI 地址}, mpi={CPU 的 MPI 地址}
+No Connection type specified. Select either Tcp, Mpi or Config	未指定连接方式。请选择 Tcp、Mpi 或 Config。
+No Destination file specified	未指定备份文件路径。
+No action specified. Select either Upload or Download	未指定操作。请选择 Upload 或 Download。
+No blocks to load specified	未指定要上传的块。
+One of the following three options must be chosen. The connection parameters are depending on the type of connection	请选择下列三种方式之一。各连接方式所需的参数不同。
+Optional	可选
+Optional. Default Port=102	可选。端口默认值为 102。
+Optional. Default Port=COM1	可选。串口默认值为 COM1。
+Optional. Default Rack=0	可选。机架号默认值为 0。
+Optional. Default Slot=2	可选。插槽号默认值为 2。
+PlcName={Name of the PLC}	PlcName={PLC 名称}
+Port={ComPort where the adapter is connected}	Port={适配器连接的 COM 端口}
+Port={TCP Port of the CPU}	Port={CPU 的 TCP 端口}
+Rack={The installation Rack of the CPU}	Rack={CPU 的机架号}
+Retrieves the connection on basis of an configured backup file. the path must be fully qualified. All connection options will be taken from this file	从已配置的备份文件读取全部连接设置。请填写完整路径。
+S7 Backup and S7BackupCmd are tools for creating backups of Simatic Step7 compatible PLCs such as:	S7 Backup 和 S7BackupCmd 用于备份兼容 SIMATIC STEP 7 的 PLC，支持的设备如下。
+Saving file	正在保存文件
+"Saving file: "	"正在保存文件 "
+Sets TCP port of the controller, this is only necesary in certain Firewall scenarios. The default is 102	设置 PLC 的 TCP 端口。默认值为 102，只有特定防火墙配置需要更改。
+Sets the COM Port where the MPI adapter is connected to. In case of USB adapter, please check for the Com Port of the USB/Serial Bridge of the Adapter	设置 MPI 适配器所用的 COM 端口。使用 USB 适配器时，请查看其 USB 转串口对应的 COM 端口。
+Sets the connection option to MPI connection by specifying the MPI address of the controller. this address is usually 2	使用 PLC 的 MPI 地址建立 MPI 连接。地址通常为 2。
+Sets the connection option to TCP connection by specifying the ip address of the controller	使用 PLC 的 IP 地址建立 TCP 连接。
+Slot={The installation Slot of the CPU}	Slot={CPU 的插槽号}
+Specifies the blocks to be uploaded from the controller in an comma separated list ','.	指定要从 PLC 上传的块，用逗号分隔。
+Tcp={IP-Address of CPU}, TCP={IP-Address of CPU}, tcp={IP-Address of CPU}	Tcp={CPU 的 IP 地址}, TCP={CPU 的 IP 地址}, tcp={CPU 的 IP 地址}
+The commandline parameters are as follows	命令行参数
+The comment that will be saved in the backup file. This is for Organization use, and may be freely chosen	写入备份文件的注释，可自由填写。
+The fully qualified filename of the backup file, where the uploaded data will be saved to. This is the backup file that will be created	要创建的备份文件的完整路径。上传的数据将保存至此。
+The name of the PLC that will be saved in the backup file. This is for Organization use, and may be freely chosen	写入备份文件的 PLC 名称，可自由填写。
+The requested blocks are uploaded and stored in an 'S7bak' file, which can be restored anytime	所选块将从 PLC 上传至 S7bak 文件，便于后续恢复。
+The tools currently suppor backuping of:c	当前支持的备份内容
+The tools currently support the following PLC Connection types	当前支持的 PLC 连接方式
+There was an error during execution:	运行时发生错误。
+There was an error during execution: {0}	运行时发生错误：{0}
+This option is currently not supported from the commandline. to download blocks please use the 'S7 Backup.exe'	当前命令行不支持此选项。要下载块，请使用 S7 Backup.exe。
+Type '-help' to get information about command line arguments	输入 -help 查看命令行参数说明。
+Upload All blocks	从 PLC 上传所有块
+"Upload selected blocks: "	"从 PLC 上传所选块 "
+Uploaded {0} bytes from PLC	已从 PLC 上传 {0} 字节
+Uploading all blocks	正在从 PLC 上传所有块
+in {0}	用时 {0}
+the names must be specified in default Step7 notation such as: FC1, DB897, OB2,...	使用 STEP 7 块编号格式，例如 FC1、DB897、OB2。
+to upload 'All' blocks, also the keyword 'Blocks=All' my be specified, to upload all existing blocks, markers and Hardware configuration	使用 Blocks=All 上传所有现有块、M 区数据和硬件组态。
+to upload the Flag Memory (Marker) the keyword 'M' may be specified in the blocks list	上传 M 区数据时，在块列表中指定 M。
+to upload the hardware configuration the keyword 'hw' may be specified in the blocks list	上传硬件组态时，在块列表中指定 hw。
+with a speed of {0} bytes per second	速度为每秒 {0} 字节
+
+[MLogics.Commons.dll]
+(Optional), Boolean Flag	（可选）布尔开关
+(Optional), Date	（可选）日期
+(Optional), Directory Path	（可选）目录路径
+"(Optional), Enumeration: "	"（可选）枚举 "
+(Optional), Filename	（可选）文件名
+(Optional), Integer Number	（可选）整数
+(Optional), Integer Number between ({0} and {1})	（可选）{0} 到 {1} 之间的整数
+(Optional), Sql Connection String	（可选）SQL 连接字符串
+(Optional), String Text	（可选）文本
+(Optional), Timespan	（可选）时间间隔
+(Required), Boolean Flag	（必填）布尔开关
+(Required), Date	（必填）日期
+(Required), Directory Path	（必填）目录路径
+"(Required), Enumeration: "	"（必填）枚举 "
+(Required), Filename	（必填）文件名
+(Required), Integer Number	（必填）整数
+(Required), Integer Number between ({0} and {1})	（必填）{0} 到 {1} 之间的整数
+(Required), Sql Connection String	（必填）SQL 连接字符串
+(Required), String Text	（必填）文本
+(Required), Timespan	（必填）时间间隔
+Arguments may be passed in as follows:	参数的传入格式如下。
+"Arguments my start with '-', '/' or '\\' and the value is separated by an '=' or ':'"	"参数可用 -、/ 或 \\ 开头，参数名与参数值用 = 或 : 分隔。"
+Command line was: {0}	命令行为 {0}
+Commandline Usage:	命令行用法
+Could not obtain Memory Information	无法获取内存信息。
+Debug output activated	已启用调试输出。
+Error during operation:	操作期间发生错误。
+Exit Application with exit code {0}	应用程序退出，退出码为 {0}。
+Failed to create NamedPipeClientStream to first application instance: {0}	无法为首个应用程序实例创建命名管道连接。错误信息：{0}
+Failed to create application mutex due to an unauthorized Access: {0}	访问被拒绝，无法创建应用程序互斥锁。错误信息：{0}
+Failed to create application mutex: {0}	无法创建应用程序互斥锁。错误信息：{0}
+Failed to parse value for argument '{0}'	无法解析参数 {0} 的值。
+Failed to send command line to first application instance: {0}	无法向首个应用程序实例发送命令行参数。错误信息：{0}
+Failed to start or parse command line from second instance: {0}	无法启动或解析第二个应用程序实例的命令行。错误信息：{0}
+Failed to validate value for argument '{0}': {1}	参数 {0} 的值校验失败。错误信息：{1}
+Failed to wait on application mutex: {0}	等待应用程序互斥锁失败。错误信息：{0}
+Lengths of IP address and subnet mask do not match.	IP 地址与子网掩码的长度不一致。
+ObjectNodeName can not be empty	对象节点名不能为空。
+Parent not found in XMLDocument	XML 文档中未找到父节点。
+"Part of list cannot be parsed. Invalid Format at '"	"无法解析列表的一部分。格式无效，位置：'"
+Show description and commandline usage of this application	显示应用说明和命令行用法。
+Starting Application '{0}', Version '{1}'	正在启动 {0}，版本为 {1}
+String Cannot Be Null Or Empty	文本不能为空。
+The "=Value" is optional and not required for Switches or Flags	开关参数可省略 =Value。
+The Fields could not be parsed	无法解析字段。
+The Header could not be parsed	无法解析标题行。
+The Meta identifier 'sep=' could not be parsed	无法解析元数据标识符 sep=。
+The Metadata could not be parsed	无法解析元数据。
+The Range can not be parsed	无法解析范围。
+The Type for Enumeration Command arguments must be an Enumeration	枚举命令参数的类型必须为枚举。
+There are Fields missing to match the Headers	字段数量少于列标题数量。
+There are more Fields, then defined Headers	字段数量多于列标题数量。
+Value1 cannot equal Value2	两个参数的值不能相同。
+Values should always be enclosed by double quotation marks	请用双引号括住参数值。
+an unknown error Occurred during Parsing	解析时发生未知错误。
+"the Date must be in the format: "	"日期格式应为 "
+the metadata could not be written	无法写入元数据。
+the parameters string is malformed. One of the Key/Value pairs does not contain an Key/Value delimiter	参数字符串格式无效，某个键值对缺少分隔符。
+the value must be between '{0}' and '{1}'	参数值必须介于 {0} 和 {1} 之间。
+
+[MLogics.Forms.dll]
+Application Memory	应用程序内存
+Available Memory	可用内存
+Bitmap cannot be null!	位图不能为空。
+CLR Version	CLR 版本
+Column Name	列名
+Could not find Key '{0} 'for '{1}' for Type '{2}' and Culture {3}	未找到资源键 {0}，对象为 {1}，类型为 {2}，语言区域为 {3}。
+Exception Type	异常类型
+Host Name	主机名
+Info {0}	信息 {0}
+"Invalid filter: "	"筛选条件无效："
+Missing Resource file for enumeration Description {0}. The error was {1}	枚举说明 {0} 的资源文件缺失。错误信息：{1}
+Missing Resource file for enumeration Display Name {0}. The error was {1}	枚举显示名称 {0} 的资源文件缺失。错误信息：{1}
+OS Name	操作系统名称
+OS Platform	操作系统平台
+OS Version	操作系统版本
+Operating System	操作系统
+Remove Filter	清除筛选
+Remove all	全部移除
+Remove filter	清除筛选
+This action requires elevated privileges	此操作需要管理员权限。
+Total Memory	总内存
+Treeview Column	树视图列
+User Name	用户名
+Version {0}	版本 {0}
+We failed at failing: {0}	显示错误信息时发生异常：{0}
+
+[DotNetSiemensPLCToolBoxLibrary.dll]
+" Bytes should be read, but only "	" 字节待读取，实际仅收到 "
+" Bytes were read!"	" 字节。"
+"(1) Auto Disconnect cause of :"	"自动断开连接（1），原因："
+"(2) Auto Disconnect cause of :"	"自动断开连接（2），原因："
+"(3) Auto Disconnect cause of :"	"自动断开连接（3），原因："
+"(4) Auto Disconnect cause of :"	"自动断开连接（4），原因："
+"(5) Auto Disconnect cause of :"	"自动断开连接（5），原因："
+"(6) Auto Disconnect cause of :"	"自动断开连接（6），原因："
+"(7) Auto Disconnect cause of :"	"自动断开连接（7），原因："
+AdressesToCheck can not be NULL	待检查地址列表不能为空。
+AdressesToCheck can not be empty	待检查地址列表至少应包含一个地址。
+CPU already in RUN or already in STOP ?	CPU 可能已处于请求的 RUN 或 STOP 状态。
+"CPU doesn't accept load request:{0:4X}\n"	"CPU 拒绝装载请求：{0:4X}\n"
+Can only start when not running	请在当前操作结束后启动。
+Cannot access a disposed stream	无法访问已关闭的流。
+Coordination rules were violated.	违反协调规则。
+"Could not Read value From Buffer ("	"无法从缓冲区读取值（"
+"Error Reading Tags with Var Tab Functions, Error Code: 0x"	"使用变量表功能读取变量时出错，错误码为 0x"
+"Error Requesting Block Status, Error Code: 0x"	"请求块状态时出错，错误码为 0x"
+"Error Wrting Tags with VarTab Functions, Error Code: 0x"	"使用变量表功能写入变量时出错，错误码为 0x"
+Error converting FB!	转换功能块 FB 时出错。
+Error converting command!	转换指令时出错。
+Error reading Diagnostic Data	读取诊断数据时出错。
+Error reading Jump after FB/FX Call!	读取 FB/FX 调用之后的跳转指令时出错。
+Error, the Commands are not excetuted	指令未执行。
+"Error, the Trigger is already in use. Err. Code: "	"触发器已被占用，错误码为 "
+"Error: (Connection) (Code: "	"连接错误（错误码为 "
+"Error: (Interface) (Code: "	"接口错误（错误码为 "
+Error: CPU not available! Maybe wrong IP or MPI Address or Rack/Slot or ...	无法访问 CPU。请检查 IP 地址、MPI 地址、机架号和插槽号。
+Error: Could not creating the Physical Interface (Maybe wrong IP, COM-Port not Ready,...)	无法建立物理接口。请检查 IP 地址或 COM 端口是否就绪。
+Error: Not Connected	未建立连接。
+Error: TCP Client already assigned	TCP 客户端已分配。
+"Error: Timeout Connecting the IP ("	"连接 IP 地址超时（"
+Failed to set keep-alive: {0} {1}	无法设置 TCP 保活：{0} {1}
+"Fehler nicht definiert, Code: "	"未定义的错误，错误码为 "
+"File size: "	"文件大小 "
+Function not supported for S5	SIMATIC S5 不支持此功能。
+Invalid record number in set	记录编号无效。
+Item does not exist on the PLC!	PLC 中没有此数据项。
+Kein Fehler	无错误
+No Connection Name specified!	未指定连接名称。
+No buffer provided	未提供缓冲区。
+No connection to the PLC established yet	尚未建立到 PLC 的连接。
+No data from I/O module	未收到 I/O 模块数据。
+Operation failed due to error from PLC {0}: {1}	PLC 返回错误码 {0}，操作失败。错误信息：{1}
+Operation not permitted in current protection level.	当前保护级别不允许此操作。
+PLC Connection created	已创建 PLC 连接。
+PLC is Password Protected, unlock before downloading Blocks!	PLC 已受密码保护，当前访问权限不允许下载块。
+PLC responds with an unknown data type	PLC 返回了未知数据类型。
+S7Online: Auftrag zur Zeit nicht erlaubt	S7ONLINE 当前不允许此请求。
+S7Online: CP reagiert nicht	S7ONLINE 通信处理器（CP）未响应。
+S7Online: CP-Name nicht konfiguriert	S7ONLINE 尚未配置通信处理器（CP）名称。
+S7Online: CP-Name nicht vorhanden	S7ONLINE 找不到通信处理器（CP）名称。
+S7Online: Der Auftrag wurde abgebrochen	S7ONLINE 请求已中止。
+S7Online: Die maximale Anzahl an Anmeldungen ist überschritten	S7ONLINE 已达到最大连接数。
+S7Online: Ein Hilfsprogramm konnte nicht gestartet werden	S7ONLINE 无法启动辅助程序。
+S7Online: Fehler bei Zugriff auf Anwendungspuffer	S7ONLINE 无法访问应用程序缓冲区。
+S7Online: Fehler in der Firmware	S7ONLINE 固件错误。
+S7Online: Funktion nicht implementiert	S7ONLINE 尚未实现此功能。
+S7Online: Gerät bereits/noch nicht geöffnet.	S7ONLINE 设备的当前打开状态不符合要求。
+S7Online: Initialisierung noch nicht abgeschlossen	S7ONLINE 尚未完成初始化。
+S7Online: Kanalname nicht konfiguriert	S7ONLINE 尚未配置通道名称。
+S7Online: Kanalname nicht vorhanden	S7ONLINE 找不到通道名称。
+S7Online: Keine Autorisierung für diese Funktion vorhanden	S7ONLINE 未取得此功能的授权。
+S7Online: Keine Nachricht vorhanden	S7ONLINE 没有可用消息。
+S7Online: Konfigurationsfehler	S7ONLINE 组态错误。
+S7Online: Parameterfehler	S7ONLINE 参数错误。
+S7Online: Ressourcenengpaß im Treiber oder in der Library	S7ONLINE 驱动程序或通信库的资源不足。
+S7Online: Speicherengpaß im Treiber	S7ONLINE 驱动程序的可用内存不足。
+S7Online: Timeout abgelaufen	S7ONLINE 操作超时。
+Send not possible, not connected	无法发送数据，因为连接未建立。
+Short packet from PLC	PLC 响应报文长度不足。
+Step7:function is not allowed in the current protection level.	STEP 7 当前保护级别不允许此功能。
+Step7:status for this command is illegal.	STEP 7 当前状态不允许此指令。
+Step7:variant of command is illegal.	STEP 7 指令的变体无效。
+"The Tag for the VarTabRead Function was to huge, "	"变量表功能读取的变量过大，"
+The Trigger Situation has not yet happened!	触发条件尚未满足。
+The binary key cannot have an odd number of digits	二进制键的位数不能为奇数。
+Timed out	操作超时。
+Timeout when waiting for PLC response	等待 PLC 响应超时。
+Unexpected function code in answer	响应中包含未预期的功能码。
+Unknown Type: {0}	未知类型 {0}。
+Unkown PLCBlockType	无法识别 PLC 块类型。
+Unpossible ByteBitAddress specified	指定的字节或位地址无效。
+Unsupported Block Type!	不支持此块类型。
+Unsupported Block number!	不支持此块编号。
+Unsupported Block type!	不支持此块类型。
+Write data size error	写入数据的大小无效。
+address invalid.	地址无效。
+block does not exist/could not be found.	块不存在或找不到该块。
+block exists in EPROM.	EPROM 中已存在该块。
+block name syntax error.	块名称语法错误。
+block number too big.	块编号超出范围。
+can not send	无法发送数据。
+cannot evaluate the received PDU	无法解析收到的 PDU。
+cannot work with an undefined result set	无法处理未定义的结果集。
+context is not supported. Step7 says:Function not implemented or error in telgram.	不支持此上下文。STEP 7 报告功能未实现或报文错误。
+data type not consistent.	数据类型不一致。
+data type not supported.	不支持此数据类型。
+diagnosis: DP error.	诊断信息显示 DP 错误。
+diagnosis: info not available.	没有可用的诊断信息。
+function already occupied.	功能已被占用。
+hardware fault.	硬件故障。
+incorrect PDU size.	PDU 大小不正确。
+insufficient CPU memory ?	CPU 存储器可能不足。
+invalid BCD code or Invalid time format?	BCD 代码或时间格式可能无效。
+invalid SZL ID.	系统状态列表（SZL）ID 无效。
+invalid SZL index.	系统状态列表（SZL）索引无效。
+invalid address.	地址无效。
+invalid or unknown interface declarations found while parsing the block interface at pos {0} with Paratype {1} and Datatype {2}	解析块接口时在位置 {0} 发现无效或未知的接口声明，参数类别为 {1}，数据类型为 {2}。
+invalid value	值无效。
+no block present.	找不到块。
+no linked block in storage medium.	存储介质中没有已链接的块。
+no message defined!	没有定义错误信息。
+not allowed in current operating status.	当前运行状态不允许此操作。
+object access not allowed.	无权访问此对象。
+object already exists.	对象已存在。
+object does not exist.	对象不存在。
+protection violation while processing F-blocks. F-blocks can only be processed after password input.	处理故障安全块（F 块）时遇到保护限制，当前访问权限不足。
+severe error ?	可能发生严重错误。
+syntax error block type.	块类型语法错误。
+syntax error function parameter.	功能参数语法错误。
+the CPU does not support reading a bit block of length<>1	CPU 仅支持读取长度为 1 的位数据块。
+the PLC returned a packet with no result data	PLC 的报文中没有结果数据。
+the PLC returned an error code not understood by this library	PLC 返回的错误码未被通信库识别。
+the desired address is beyond limit for this PLC	请求地址超出 PLC 地址范围。
+the desired item is not available in the PLC	PLC 中没有请求的数据项。
+the desired item is not available in the PLC (200 family)	系列 200 PLC 中没有请求的数据项。
+this result contains no data	结果中没有数据。
+
+# These are only looked up by the managed UI when displaying upstream messages.
+# They do not patch Siemens Web API, operating-system or native library assemblies.
+[*]
+ok	成功
+Idle	空闲
+Running	运行中
+Completed	已完成
+Aborting	正在中止
+Aborted	已中止
+Unknown	未知
+Debug	调试
+Info	信息
+Warning	警告
+Error	错误
+Success	成功
+One or more errors occurred.	发生一个或多个错误。
+One or more errors occurred	发生一个或多个错误。
+Input string was not in a correct format.	输入字符串格式不正确。
+Object reference not set to an instance of an object.	对象引用未指向对象实例。
+The operation was canceled.	操作已取消。
+A task was canceled.	任务已取消。
+The operation has timed out.	操作超时。
+The remote name could not be resolved	无法解析远程主机名。
+Unable to connect to the remote server	无法连接远程服务器。
+An error occurred while sending the request.	发送请求时发生错误。
+An error occurred while receiving the response.	接收响应时发生错误。
+The SSL connection could not be established, see inner exception.	无法建立 SSL 连接。请查看内部异常。
+The request was aborted: Could not create SSL/TLS secure channel.	请求已中止，因为无法建立 SSL/TLS 安全通道。
+The connection was closed unexpectedly.	连接意外关闭。
+No connection could be made because the target machine actively refused it.	目标设备拒绝连接。
+An existing connection was forcibly closed by the remote host.	现有连接被远程主机强制关闭。
+An attempt was made to access a socket in a way forbidden by its access permissions.	当前访问权限不允许此套接字操作。
+The requested address does not exist or the webserver cannot access the requested address.	请求的地址不存在，或 Web 服务器无法访问该地址。
+The datatype of the given address cannot be read or written.	无法读写指定地址的数据类型。
+The system does not have the necessary resources to execute the Web API request.	系统没有足够资源执行 Web API 请求。
+The system is currently in a write-protected state. Changes to Web Applications are currently not allowed.	系统处于写保护状态，当前无法修改 Web 应用程序。
+The data of a PLC of an R/H system is not accessible. This may happen if the system is in state Syncup or RUN-redundant.	无法访问 R/H 冗余系统中的 PLC 数据。此情况可能发生在同步或 RUN 冗余运行状态。
+Token is invalid or missing or user has insufficient rights	身份令牌无效或缺失，或者当前用户权限不足。
+Method not found - check method name and PLC firmware version.	找不到方法，请检查方法名称和 PLC 固件版本。
+Invalid Params	参数无效。
+Invalid UTC offset	UTC 偏移无效。
+Invalid application name	应用程序名称无效。
+Invalid resource name	资源名称无效。
+The structure of the given name to the symbolic address is not correct.	指定的符号地址名称结构不正确。
+The password of the user account has expired. The user needs to change the password to successfully authenticate again.	该用户账户的密码已过期。请更改密码后重试身份验证。
+The provided new password does not match the required password policy.	新密码不符合密码策略。
+The password change cannot be performed	无法更改密码。
+Authentication on the UMC server was not successful. This may happen due to various reasons, e.g. the UMC server could not be reached by the PLC.	UMC 服务器身份验证失败。PLC 可能无法访问 UMC 服务器。
+The PLC is not in operating mode stop. The method cannot be executed while the plc is not in stop mode.	此方法要求 PLC 处于 STOP 模式。
+The requested entity already exists.	请求的对象已存在。
+The requested entity does not exist or the webserver cannot access the requested address.	请求的对象不存在，或 Web 服务器无法访问请求的地址。
+The requested entity is already in use.	请求的对象正在使用中。
+The requested operation cannot be executet since the system is currently processing another request. Send the request again once the currently processed request is completed	系统正在处理另一个请求，请在其完成后重试。
+Upon trying to execute the requested operation an internal error occured.	执行请求的操作时发生内部错误。
+The dimensions and edges of the array-indexes do not match the typeinformation of the plc. Did you provide a (correct) index?	数组索引的维度或边界与 PLC 类型信息不符。请检查所填索引。
+Browsing the specific address is not possible since the given variable is not a structure.	指定的变量不是结构类型，无法浏览指定地址。
+Unsupported Address	不支持此地址。
+invalid login parameters provided!	登录参数无效。

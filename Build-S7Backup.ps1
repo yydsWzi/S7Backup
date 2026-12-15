@@ -217,6 +217,7 @@ try {
     [IO.Directory]::CreateDirectory($stagingDocs) | Out-Null
     Copy-Item -LiteralPath (Join-Path $distributionDocs '使用说明.md') -Destination $stagingDirectory
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'THIRD_PARTY.md') -Destination $stagingDirectory
+    Copy-Item -LiteralPath (Join-Path $distributionDocs '第三方许可证') -Destination $stagingDocs -Recurse
     foreach ($name in 'Command Line Usage.zh-CN.txt', 'S7Backup Release Notes.zh-CN.pdf') {
         $localDocumentation = Join-Path $distributionDocs "Documentation\$name"
         if (Test-Path -LiteralPath $localDocumentation -PathType Leaf) {

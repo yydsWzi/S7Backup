@@ -2,7 +2,7 @@
 param(
     [Alias('BuildPath')]
     [ValidateNotNullOrEmpty()]
-    [string]$BuildDirectory = (Join-Path $PSScriptRoot 'artifacts/build/S7Backup-3.0.0.0-zh-CN'),
+    [string]$BuildDirectory,
 
     [Alias('OutputDirectory')]
     [ValidateNotNullOrEmpty()]
@@ -10,7 +10,9 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$productName = 'S7Backup-3.0.0.0-zh-CN'
+$version = (Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot 'VERSION')).Trim()
+$productName = "S7Backup-$version"
+if (-not $BuildDirectory) { $BuildDirectory = Join-Path $PSScriptRoot "artifacts/build/$productName" }
 $zipName = "$productName.zip"
 $requiredFiles = @(
     'S7Backup Launcher.exe'

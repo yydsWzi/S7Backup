@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$BuildDirectory = (Join-Path $PSScriptRoot 'artifacts/build/S7Backup-3.0.0.0-zh-CN'),
+    [string]$BuildDirectory,
     [string]$ReleaseDirectory = (Join-Path $PSScriptRoot 'artifacts/releases'),
     [string]$BootstrapAssetsDirectory
 )
@@ -11,7 +11,9 @@ if (-not $IsWindows) {
     throw '请在 Windows 上使用 PowerShell 7 运行便携版构建。'
 }
 
-$productName = 'S7Backup-3.0.0.0-zh-CN'
+$version = (Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot 'VERSION')).Trim()
+$productName = "S7Backup-$version"
+if (-not $BuildDirectory) { $BuildDirectory = Join-Path $PSScriptRoot "artifacts/build/$productName" }
 $portableName = if ($BootstrapAssetsDirectory) { "$productName-WebPortable.exe" } else { "$productName-Portable.exe" }
 $buildLauncher = Join-Path $PSScriptRoot 'launcher\Build-Launcher.ps1'
 $sourceDirectory = if ($BootstrapAssetsDirectory) { $BootstrapAssetsDirectory } else { $BuildDirectory }
@@ -66,10 +68,11 @@ try {
             }
         }
         finally { $zip.Dispose() }
-        & $buildLauncher -OutputPath $stagedExe -PortableArchive $bootstrapZip -WebPortable
+        & $buildLauncher -OutputPath $stagedExe -IconPath (Join-Path $buildPath 'S7 Backup.ico') -PortableArchive $bootstrapZip -WebPortable
     } else {
+        $nativeIcon = Join-Path $buildPath 'Resources\S7 Backup.ico'
         $archive = & (Join-Path $PSScriptRoot 'Publish-S7Backup.ps1') -BuildDirectory $buildPath -ReleaseDirectory $staging
-        & $buildLauncher -OutputPath $stagedExe -PortableArchive $archive.Archive
+        & $buildLauncher -OutputPath $stagedExe -IconPath $nativeIcon -PortableArchive $archive.Archive
     }
 
     $hash = (Get-FileHash -LiteralPath $stagedExe -Algorithm SHA256).Hash.ToLowerInvariant()

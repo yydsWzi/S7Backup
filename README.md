@@ -29,9 +29,11 @@ pwsh -NoProfile -File .\Build-S7BackupInstaller.ps1
 
 如需携带离线运行时，将微软原版 `windowsdesktop-runtime-6.0.36-win-x64.exe` 放在项目根目录后再构建，也可传入 `-RuntimeInstallerPath`。构建会校验文件 SHA-256。完整发行版携带该文件，只有选择 S7-1500 且系统缺少兼容运行时才会提示安装。
 
-首次构建会缓存固定版本的工具及引用程序集。缓存齐备后，核心构建可以加 `-Offline`。构建默认运行经典版离线回归测试，输出到 `artifacts/build/S7Backup-3.0.0.0-zh-CN/`。
+首次构建会缓存固定版本的工具及引用程序集。缓存齐备后，核心构建可以加 `-Offline`。构建默认运行经典版离线回归测试，输出到 `artifacts/build/S7Backup-<发行版本>/`。
 
 ## 维护
+
+发行号记录在 [VERSION](VERSION) 中。`3.0.0.4` 的前三段取自 MLogics 原版 `3.0.0.0`，第四段表示简体中文版第 4 次发行。Git 标签使用 `v` 前缀。
 
 | 路径 | 用途 |
 | --- | --- |

@@ -5,6 +5,9 @@ param(
     [ValidateNotNullOrEmpty()]
     [string]$OutputPath,
 
+    [Parameter(Mandatory)]
+    [string]$IconPath,
+
     [string]$PortableArchive,
 
     [switch]$WebPortable
@@ -19,11 +22,22 @@ if (-not (Test-Path -LiteralPath $compiler -PathType Leaf)) {
 }
 
 $outputFile = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputPath)
-[void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($outputFile))
+$iconFile = Get-Item -LiteralPath $IconPath
+if ($iconFile -isnot [IO.FileInfo] -or $iconFile.Extension -ine '.ico') {
+    throw '启动器图标必须是 ICO 文件。'
+}
+$projectRoot = Split-Path -Parent $PSScriptRoot
+$version = (Get-Content -Raw -LiteralPath (Join-Path $projectRoot 'VERSION')).Trim()
+if ($version -notmatch '^\d+\.\d+\.\d+\.\d+$') { throw "无效的发行版本号 $version。" }
+$outputDirectory = [IO.Path]::GetDirectoryName($outputFile)
+[void][IO.Directory]::CreateDirectory($outputDirectory)
+$versionSource = Join-Path $outputDirectory ('LauncherVersion-' + [Guid]::NewGuid().ToString('N') + '.cs')
 $compilerArguments = @(
     '/nologo', '/target:winexe', '/optimize+', '/platform:anycpu', '/codepage:65001',
     '/reference:System.Windows.Forms.dll', '/reference:System.Drawing.dll',
+    "/win32icon:$($iconFile.FullName)",
     "/out:$outputFile",
+    $versionSource,
     (Join-Path $PSScriptRoot 'Launcher.cs'),
     (Join-Path $PSScriptRoot 'DesktopRuntime.cs')
 )
@@ -45,7 +59,24 @@ if ($PortableArchive) {
     }
 }
 
-& $compiler @compilerArguments
-if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $outputFile -PathType Leaf)) {
-    throw "S7 Backup 启动器编译失败，退出码 $LASTEXITCODE。"
+try {
+    @"
+using System.Reflection;
+
+[assembly: AssemblyVersion("$version")]
+[assembly: AssemblyFileVersion("$version")]
+[assembly: AssemblyInformationalVersion("$version")]
+
+internal static class LauncherRelease
+{
+    internal const string PayloadPrefix = "S7Backup-$version/";
+}
+"@ | Set-Content -LiteralPath $versionSource -Encoding utf8
+    & $compiler @compilerArguments
+    if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $outputFile -PathType Leaf)) {
+        throw "S7 Backup 启动器编译失败，退出码 $LASTEXITCODE。"
+    }
+}
+finally {
+    [IO.File]::Delete($versionSource)
 }

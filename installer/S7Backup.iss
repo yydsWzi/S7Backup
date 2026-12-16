@@ -8,12 +8,6 @@
 #endif
 
 #define ProductName "S7 Backup 简体中文版（非官方）"
-#define ProductVersion "3.0.0.0"
-#ifdef BootstrapAssetsDirectory
-  #define SetupName "S7Backup-3.0.0.0-zh-CN-WebSetup"
-#else
-  #define SetupName "S7Backup-3.0.0.0-zh-CN-Setup"
-#endif
 
 [Setup]
 AppId={{5ADC026C-9FDA-4585-8E57-BFCA24293E6B}
@@ -26,6 +20,7 @@ DisableProgramGroupPage=yes
 AllowNoIcons=yes
 PrivilegesRequired=lowest
 UninstallDisplayIcon={app}\S7Backup Launcher.exe
+SetupIconFile={#SetupIcon}
 OutputBaseFilename={#SetupName}
 VersionInfoVersion={#ProductVersion}
 WizardStyle=modern

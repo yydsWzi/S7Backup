@@ -20,6 +20,8 @@ S7-1500 版原包装配的 `Siemens.Simatic.S7.Webserver.API.dll` 与 Siemens �
 
 ## 界面图标、运行时与构建工具
 
+统一启动器、便携 EXE 和安装程序使用 MLogics 原版安装包中的 `Resources/S7 Backup.ico`。原图标的权利归原权利人。
+
 中文语言项使用 Flagcdn 提供的中国国旗 PNG。Flagpedia 将其旗帜图像标为公有领域。 [图像原址](https://flagcdn.com/w40/cn.png) · [来源与许可](https://flagpedia.net/about#license)
 
 构建工具及框架引用从各自的官方分发源获取，具体版本和校验值见构建脚本。 [7-Zip](https://www.7-zip.org/) · [Mono.Cecil](https://github.com/jbevain/cecil) · [.NET](https://dotnet.microsoft.com/) · [Inno Setup](https://jrsoftware.org/isinfo.php)

@@ -7,7 +7,7 @@ using System.Threading;
 
 internal static partial class PortablePayload
 {
-    private const string PayloadPrefix = "S7Backup-3.0.0.0-zh-CN/";
+    private const string PayloadPrefix = LauncherRelease.PayloadPrefix;
     private const string CacheFolderName = "S7Backup-ZhCN-Portable";
 
     internal static string GetApplicationDirectory()

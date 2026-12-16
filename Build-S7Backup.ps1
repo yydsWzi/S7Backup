@@ -9,7 +9,8 @@ param(
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $false
 $installerHash = '216F5F31B8CCF94F9072D2886CCDCEA7EA53F0D43913ED89F0AEF502DBEE5AEB'
-$outputName = 'S7Backup-3.0.0.0-zh-CN'
+$version = (Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot 'VERSION')).Trim()
+$outputName = "S7Backup-$version"
 $runtimeInstallerName = 'windowsdesktop-runtime-6.0.36-win-x64.exe'
 $runtimeInstallerHash = '0D20DEBB26FC8B2BC84F25FBD9D4596A6364AF8517EBF012E8B871127B798941'
 
@@ -206,7 +207,9 @@ try {
         [Environment]::SetEnvironmentVariable('TMP', $savedTmp, 'Process')
     }
 
-    & (Join-Path $PSScriptRoot 'launcher\Build-Launcher.ps1') -OutputPath (Join-Path $stagingDirectory 'S7Backup Launcher.exe')
+    $nativeIcon = Join-Path $stagingDirectory 'Resources\S7 Backup.ico'
+    if (-not (Test-Path -LiteralPath $nativeIcon -PathType Leaf)) { throw '原版程序中缺少 S7 Backup.ico。' }
+    & (Join-Path $PSScriptRoot 'launcher\Build-Launcher.ps1') -OutputPath (Join-Path $stagingDirectory 'S7Backup Launcher.exe') -IconPath $nativeIcon
     if ($runtimeInstaller) {
         $dependenciesDirectory = Join-Path $stagingDirectory 'Dependencies'
         [void][IO.Directory]::CreateDirectory($dependenciesDirectory)

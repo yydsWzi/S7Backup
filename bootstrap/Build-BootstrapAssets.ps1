@@ -1,12 +1,14 @@
 #Requires -Version 7.0
 [CmdletBinding()]
 param(
-    [string]$ApplicationDirectory = (Join-Path $PSScriptRoot '..\artifacts\build\S7Backup-3.0.0.0-zh-CN'),
+    [string]$ApplicationDirectory,
     [string]$AssetsDirectory
 )
 $ErrorActionPreference = 'Stop'
 
 $project = (Get-Item -LiteralPath (Join-Path $PSScriptRoot '..')).FullName
+$version = (Get-Content -Raw -LiteralPath (Join-Path $project 'VERSION')).Trim()
+if (-not $ApplicationDirectory) { $ApplicationDirectory = Join-Path $project "artifacts/build/S7Backup-$version" }
 $application = (Get-Item -LiteralPath $ApplicationDirectory).FullName
 $downloads = Join-Path $project '.cache\downloads'
 $source = Join-Path $project 'src\localization'
@@ -79,6 +81,7 @@ Save-VerifiedNotice 'https://raw.githubusercontent.com/jbevain/cecil/0.11.6/LICE
 foreach ($name in 'S7Backup Launcher.exe','S7BackupLocalization.dll','THIRD_PARTY.md','使用说明.md') {
     Copy-Item -LiteralPath (Join-Path $application $name) -Destination $staging
 }
+Copy-Item -LiteralPath (Join-Path $application 'Resources\S7 Backup.ico') -Destination $staging
 foreach ($name in 'S7 Backup.resources.dll','MLogics.Forms.resources.dll') {
     Copy-Item -LiteralPath (Join-Path $application "zh-CN\$name") -Destination $staging
 }

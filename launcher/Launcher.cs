@@ -8,8 +8,6 @@ using System.Windows.Forms;
 [assembly: AssemblyTitle("S7 Backup 简体中文版启动器")]
 [assembly: AssemblyDescription("S7 Backup 经典版和 S7-1500 版选择窗口")]
 [assembly: AssemblyProduct("S7 Backup 简体中文版")]
-[assembly: AssemblyFileVersion("3.0.0.0")]
-[assembly: AssemblyVersion("3.0.0.0")]
 
 internal static class Launcher
 {
@@ -130,7 +128,8 @@ internal sealed class EditionPicker : Form
         StartPosition = FormStartPosition.CenterScreen;
         MaximizeBox = false;
         MinimizeBox = false;
-        ShowIcon = false;
+        Icon = System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+        ShowIcon = Icon != null;
         AutoScaleDimensions = new SizeF(96, 96);
         AutoScaleMode = AutoScaleMode.Dpi;
         ClientSize = new Size(432, 222);

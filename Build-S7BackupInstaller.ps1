@@ -2,7 +2,7 @@
 [CmdletBinding()]
 param(
     [ValidateNotNullOrEmpty()]
-    [string]$BuildDirectory = (Join-Path $PSScriptRoot 'artifacts/build/S7Backup-3.0.0.0-zh-CN'),
+    [string]$BuildDirectory,
 
     [ValidateNotNullOrEmpty()]
     [string]$ReleaseDirectory = (Join-Path $PSScriptRoot 'artifacts/releases'),
@@ -16,17 +16,23 @@ param(
 $ErrorActionPreference = 'Stop'
 if (-not $IsWindows) { throw '请在 Windows 上构建安装包。' }
 
+$version = (Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot 'VERSION')).Trim()
+$productName = "S7Backup-$version"
+if (-not $BuildDirectory) { $BuildDirectory = Join-Path $PSScriptRoot "artifacts/build/$productName" }
 $publicBootstrap = [bool]$BootstrapAssetsDirectory
 $inputPath = $BuildDirectory
 $recipeName = 'S7Backup.iss'
 $sourceDefine = 'PayloadDirectory'
-$setupName = 'S7Backup-3.0.0.0-zh-CN-Setup.exe'
+$setupBaseName = "$productName-Setup"
+$iconRelativePath = 'Resources\S7 Backup.ico'
 if ($publicBootstrap) {
     $inputPath = $BootstrapAssetsDirectory
     $recipeName = 'PublicSetup.iss'
     $sourceDefine = 'BootstrapAssetsDirectory'
-    $setupName = 'S7Backup-3.0.0.0-zh-CN-WebSetup.exe'
+    $setupBaseName = "$productName-WebSetup"
+    $iconRelativePath = 'S7 Backup.ico'
 }
+$setupName = "$setupBaseName.exe"
 $build = Get-Item -LiteralPath $inputPath
 if ($build -isnot [IO.DirectoryInfo] -or ($build.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
     throw "安装包输入必须是普通构建目录 $inputPath"
@@ -98,6 +104,7 @@ try {
             'runtime-translations.tsv'
             'runtime-scoped.tsv'
             'S7Backup Launcher.exe'
+            'S7 Backup.ico'
             '7z.exe'
             '7z.dll'
             '7zip-License.txt'
@@ -121,6 +128,7 @@ try {
             'S7BackupCmd.exe'
             'S7Backup1500Cmd.exe'
             'S7BackupLocalization.dll'
+            $iconRelativePath
             'zh-CN/S7 Backup.resources.dll'
         )
     }
@@ -165,8 +173,10 @@ try {
     }
 
     $recipe = Join-Path $PSScriptRoot "installer/$recipeName"
+    $iconFile = Join-Path $build.FullName $iconRelativePath
     & $compiler '/Qp' "/O$outputWorkDirectory" "/D$sourceDefine=$($build.FullName)" `
-        "/DChineseMessagesFile=$chineseMessages" $recipe
+        "/DChineseMessagesFile=$chineseMessages" "/DSetupIcon=$iconFile" `
+        "/DProductVersion=$version" "/DSetupName=$setupBaseName" $recipe
     if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $incomingSetup -PathType Leaf)) {
         throw "安装包编译失败，退出码 $LASTEXITCODE。"
     }

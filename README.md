@@ -9,7 +9,7 @@
 
 ## 下载与使用
 
-发行页提供完整的 `Setup.exe` 安装版和 `Portable.exe` 便携版，均可离线使用。便携版双击即可打开。安装版完成安装后从开始菜单打开。在统一启动窗口中选择 **经典版** 或 **S7-1500 版**。 [GitHub Releases](https://github.com/yydsWzi/S7Backup/releases) · [Gitee Releases](https://gitee.com/Dreamslu/S7Backup/releases)
+发行页提供完整的 `Setup.exe` 安装版和 `Portable.exe` 便携版，均可离线使用。便携版双击即可打开。安装版完成安装后从开始菜单打开。在统一启动窗口中选择 **经典版** 或 **S7-1500 版**。 [GitHub Release v3.0.0.4](https://github.com/yydsWzi/S7Backup/releases/tag/v3.0.0.4) · [Gitee Release v3.0.0.4](https://gitee.com/Dreamslu/S7Backup/releases/tag/v3.0.0.4)
 
 经典版适用于 S7-300/400。S7-400H 使用指定一侧 CPU 的普通 S7 连接，型号、固件和读写权限须通过实机验证。 [S7-400H 兼容性报告](docs/S7-400H-兼容性.md)
 
